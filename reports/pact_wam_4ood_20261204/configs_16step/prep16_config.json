@@ -1,0 +1,35 @@
+{
+  "base_cache": "/data/pxchen/PACT-WAM/artifacts/predictor21_joint20_stride20_20261011",
+  "windows": 34995,
+  "train_windows": 31495,
+  "val_windows": 3500,
+  "encoder": "/data/pxchen/PACT-WAM/checkpoints/jepa_wam_assets_20261009/vjepa2/vjepa2_1_vitl_dist_vitG_384.pt",
+  "encoder_frozen": true,
+  "targets": [
+    [
+      0,
+      8
+    ],
+    [
+      8,
+      16
+    ]
+  ],
+  "action_steps_per_call": 8,
+  "action_prefix": 16,
+  "state": "XYZ + rotvec + two finger qpos",
+  "actions": "raw controls; no integration or Euler conversion",
+  "view": "main only",
+  "rotation": "HDF5 rot180 once; upright JEPA input",
+  "image_transform": "native PIL bicubic384 + ImageNet normalization",
+  "target_shape": [
+    2,
+    576,
+    1024
+  ],
+  "storage_dtype": "bfloat16",
+  "stride": 20,
+  "compile": false,
+  "action_shift": 1,
+  "action_slice": "raw_actions[:, 1:17] == h5_actions[t+1:t+17]"
+}

@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-04",
+  "protocol": "Official eager FastWAM + compiled FP32 ARPredictor (ar2_cf_best.pt), replan_steps=8, seed=7, zero OOD calibration (v5 q90/q10)",
+  "combined_4ood": {
+    "total": 1405,
+    "base_succ": 981,
+    "base_micro_sr": 69.82,
+    "test_succ": 1001,
+    "test_micro_sr": 71.25,
+    "micro_net_pp": 1.42,
+    "base_macro_sr": 68.82,
+    "test_macro_sr": 70.6,
+    "macro_net_pp": 1.78,
+    "rescues": 41,
+    "regressions": 21,
+    "rescue_to_harm_ratio": 1.95
+  },
+  "benchmarks": {
+    "bg289": {
+      "total": 289,
+      "base_succ": 111,
+      "base_sr": 38.41,
+      "test_succ": 123,
+      "test_sr": 42.56,
+      "net_pp": 4.15,
+      "rescues": 15,
+      "regressions": 3,
+      "trig0_exact": "124/125",
+      "trigger_rate_pct": 22.81,
+      "base_avg_s": 85.8,
+      "test_avg_s": 149.5,
+      "online_thr": {
+        "n_buf": 400,
+        "q_hi_e": 0.9987,
+        "q_lo_c": 0.0877
+      }
+    },
+    "light274": {
+      "total": 274,
+      "base_succ": 229,
+      "base_sr": 83.58,
+      "test_succ": 237,
+      "test_sr": 86.5,
+      "net_pp": 2.92,
+      "rescues": 12,
+      "regressions": 4,
+      "trig0_exact": "85/117",
+      "trigger_rate_pct": 9.87,
+      "base_avg_s": 104.2,
+      "test_avg_s": 86.7,
+      "online_thr": {
+        "n_buf": 400,
+        "q_hi_e": 0.9959,
+        "q_lo_c": 0.0996
+      }
+    },
+    "robotinit393": {
+      "total": 393,
+      "base_succ": 332,
+      "base_sr": 84.48,
+      "test_succ": 333,
+      "test_sr": 84.73,
+      "net_pp": 0.25,
+      "rescues": 5,
+      "regressions": 4,
+      "rescue_tids": [
+        448,
+        429,
+        425,
+        541,
+        618
+      ],
+      "regression_tids": [
+        562,
+        674,
+        565,
+        313
+      ],
+      "trig0_exact": "221/222",
+      "trigger_rate_pct": 14.29,
+      "accepted_total": 2103,
+      "rollback_total": 191,
+      "base_avg_s": 53.6,
+      "test_avg_s": 86.3,
+      "online_thr": {
+        "n_buf": 400,
+        "q_hi_e": 0.9861,
+        "q_lo_c": 0.2061
+      },
+      "both_succ_dsteps": 0.24,
+      "both_succ_trig_dsteps": 0.71,
+      "both_succ_trig_n": 111,
+      "by_scene": {
+        "KITCHEN_SCENE3": {
+          "n": 44,
+          "base": 41,
+          "test": 41,
+          "resc": 0,
+          "regr": 0
+        },
+        "KITCHEN_SCENE4": {
+          "n": 44,
+          "base": 37,
+          "test": 40,
+          "resc": 3,
+          "regr": 0
+        },
+        "KITCHEN_SCENE6": {
+          "n": 42,
+          "base": 30,
+          "test": 29,
+          "resc": 0,
+          "regr": 1
+        },
+        "KITCHEN_SCENE8": {
+          "n": 34,
+          "base": 23,
+          "test": 24,
+          "resc": 1,
+          "regr": 0
+        },
+        "STUDY_SCENE1": {
+          "n": 34,
+          "base": 27,
+          "test": 27,
+          "resc": 0,
+          "regr": 0
+        },
+        "UNKNOWN": {
+          "n": 195,
+          "base": 174,
+          "test": 172,
+          "resc": 1,
+          "regr": 3
+        }
+      },
+      "by_subtype": {}
+    },
+    "sensor449": {
+      "total": 449,
+      "base_succ": 309,
+      "base_sr": 68.82,
+      "test_succ": 308,
+      "test_sr": 68.6,
+      "net_pp": -0.22,
+      "rescues": 9,
+      "regressions": 10,
+      "rescue_tids": [
+        1844,
+        1549,
+        1794,
+        1683,
+        1791,
+        1792,
+        1610,
+        1669,
+        1507
+      ],
+      "regression_tids": [
+        1601,
+        1527,
+        1672,
+        1668,
+        1572,
+        1878,
+        1882,
+        1793,
+        1688,
+        1722
+      ],
+      "trig0_exact": "241/241",
+      "trigger_rate_pct": 20.3,
+      "accepted_total": 2452,
+      "rollback_total": 2139,
+      "base_avg_s": 74.8,
+      "test_avg_s": 115.5,
+      "online_thr": {
+        "n_buf": 400,
+        "q_hi_e": 0.9965,
+        "q_lo_c": 0.0968
+      },
+      "both_succ_dsteps": -2.78,
+      "both_succ_trig_dsteps": -10.92,
+      "both_succ_trig_n": 76,
+      "by_scene": {
+        "KITCHEN_SCENE3": {
+          "n": 48,
+          "base": 36,
+          "test": 35,
+          "resc": 1,
+          "regr": 2
+        },
+        "KITCHEN_SCENE4": {
+          "n": 48,
+          "base": 33,
+          "test": 33,
+          "resc": 0,
+          "regr": 0
+        },
+        "KITCHEN_SCENE6": {
+          "n": 49,
+          "base": 28,
+          "test": 28,
+          "resc": 0,
+          "regr": 0
+        },
+        "KITCHEN_SCENE8": {
+          "n": 46,
+          "base": 29,
+          "test": 28,
+          "resc": 1,
+          "regr": 2
+        },
+        "STUDY_SCENE1": {
+          "n": 46,
+          "base": 41,
+          "test": 40,
+          "resc": 0,
+          "regr": 1
+        },
+        "UNKNOWN": {
+          "n": 212,
+          "base": 142,
+          "test": 144,
+          "resc": 7,
+          "regr": 5
+        }
+      },
+      "by_subtype": {
+        "zoom_blur": {
+          "n": 88,
+          "base": 67,
+          "test": 69,
+          "resc": 3,
+          "regr": 1
+        },
+        "motion_blur": {
+          "n": 90,
+          "base": 84,
+          "test": 84,
+          "resc": 2,
+          "regr": 2
+        },
+        "glass_blur": {
+          "n": 93,
+          "base": 60,
+          "test": 60,
+          "resc": 4,
+          "regr": 4
+        },
+        "fog": {
+          "n": 89,
+          "base": 67,
+          "test": 66,
+          "resc": 0,
+          "regr": 1
+        },
+        "gaussian_blur": {
+          "n": 89,
+          "base": 31,
+          "test": 29,
+          "resc": 0,
+          "regr": 2
+        }
+      }
+    }
+  }
+}

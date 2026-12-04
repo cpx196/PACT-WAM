@@ -1,3 +1,5 @@
+> **Update (2026-12-04):** Full 4-OOD matrix (`1,405` tasks including `RobotInit393` & `Sensor449`) and `ARPredictor16 (2x8)` pipeline are documented in [`reports/pact_wam_4ood_20261204/README.md`](../pact_wam_4ood_20261204/README.md).
+
 # PACT-WAM Multi-OOD Test-Time Action-Video Alignment Report (2026-12-03)
 
 ## 1. Experimental Design
