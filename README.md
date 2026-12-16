@@ -1,5 +1,20 @@
 # PACT-WAM
 
+## Latest Results (2026-12-16): Cross-Backbone & Long-Horizon PACT-WAM
+
+Zero-OOD-calibration test-time alignment (`v6.1` online asymmetric gate + pure-ID counterfactual `AR2`/`AR16` predictor + post-hoc trust-region PGD with strict margin rollback) validated across **FastWAM** and **Faster-WAM** (`AAAI 2027 SparseMoT`, pure `infer_joint`):
+
+- **Unified `replan=8` (`1,126` paired episodes, `seed=7`, `allow_tf32=False`)**:
+  - **FastWAM**: `BG289` `38.41% -> 42.21%` (**`+3.81 pp`**, `p=0.0266`, `+16/-5`; `v5`: `+4.15 pp`; aggressive `v4`: **`+5.54 pp`**, `p=0.00085`); `Light274` `83.58% -> 86.50%` (**`+2.92 pp`**, `+13/-5`); `t0_flip = 0/0`.
+  - **Faster-WAM (`infer_joint`)**: `BG289` `26.64% -> 31.14%` (**`+4.50 pp`**, `p=0.0044`, `+16/-3`, `trig0_sha = 52/52`); `Light274` `84.31% -> 85.04%` (`+0.73 pp`, `+7/-5`, `8/10` scenes at `97.2%` baseline with `0` regressions).
+- **Edge Long-Horizon `replan=8 -> 16` (`AR16`, `FastWAM`, `2,979` episodes)**:
+  - **`Light274`**: `replan=16` cuts episode wall time by `2.53x` (`94.8s -> 37.5s`) but drops SR to `78.10%`; sparse on-demand PACT recovers **`+7.30 pp`** to **`85.40%`** (`+22/-2`, `p=4e-5`), surpassing the dense `replan=8` baseline (`83.58%`) at **`-52.7%` wall time** (`44.8s` vs `94.8s`).
+  - **Large-Scale Zero-Degradation Cross-Suite (`1,655` tasks, `LIBERO-Spatial / Object / Goal`)**: `88.10% (1,458) -> 88.16% (1,459)` (**`+0.06 pp`**).
+- **Reports & Reproducible Code**:
+  - [2026-12-16 Cross-Backbone & Long-Horizon Report, Verified JSON, and Scripts](reports/pact_wam_cross_backbone_20261216/README.md)
+  - [2026-12-04 4-OOD (1,405-Task) Report & 16-Step ARPredictor Pipeline](reports/pact_wam_4ood_20261204/README.md)
+  - [2026-12-02 Light274 & BG289 v3/v4/v5 Clean Eager OOD Report](reports/pact_wam_ood_20261202/README.md)
+
 ## Recent experiments (2026-11-23)
 
 The final-action 0.25× update reduced 8-step tracking error by **7.0%** on the 68 early/middle demonstration windows, but both methods achieved **8/14** on the matched OOD closed-loop pilot. The AR2 training audit confirmed a one-step observation/action offset. The next priority is to correct that offset and verify the predictor's response to action changes before retesting guidance.

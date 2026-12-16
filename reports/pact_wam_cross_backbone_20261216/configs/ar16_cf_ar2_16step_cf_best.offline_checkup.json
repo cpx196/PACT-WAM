@@ -1,0 +1,47 @@
+{
+  "tier1": {
+    "ckpt": "/data/pxchen/PACT-WAM/artifacts/ar2_16step_counterfactual_20261204/train_cf16_2gpu/ar2_16step_cf_best.pt",
+    "val_states": 60,
+    "pair_cos_med": [
+      0.6859,
+      0.7152
+    ],
+    "pair_rel_err_med": [
+      0.7353,
+      0.704
+    ],
+    "spearman_8way": 0.9307,
+    "top1_8way": 0.9667,
+    "mean_rank_8way": 1.05,
+    "half2_only_n": 50,
+    "half2_step1_max_leak": 0.0,
+    "half2_step2_cos_med": 0.6031
+  },
+  "tier2": {
+    "fp32_k15_lr004_p6": {
+      "pullback_win_rate": 90.0,
+      "mean_dist_reduction_pct": 7.1,
+      "median_ms": 2072.8
+    },
+    "fp32_k5_lr008_p6": {
+      "pullback_win_rate": 46.7,
+      "mean_dist_reduction_pct": 1.6,
+      "median_ms": 875.9
+    },
+    "fp32_k5_lr008_p3": {
+      "pullback_win_rate": 50.0,
+      "mean_dist_reduction_pct": 1.9,
+      "median_ms": 798.8
+    },
+    "fp32_k5_lr008_p0": {
+      "pullback_win_rate": 66.7,
+      "mean_dist_reduction_pct": 3.1,
+      "median_ms": 764.6
+    },
+    "bf16_k5_lr008_p3": {
+      "pullback_win_rate": 53.3,
+      "mean_dist_reduction_pct": 2.0,
+      "median_ms": 1954.2
+    }
+  }
+}
